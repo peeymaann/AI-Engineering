@@ -2,24 +2,28 @@
 
 [English](./README.md) | [فارسی](./README.fa.md)
 
-> A practical, 8-week roadmap for becoming an **AI Engineer** with a modern TypeScript stack.
+> A practical, completed 8-week roadmap for becoming an **AI Engineer** with a modern TypeScript stack.
 
 Build real projects step by step: streaming chat → RAG → NestJS → agents → IoT dashboard → auth → deploy.
+
+**Live demo:** [https://ai-engineering-teal-three.vercel.app/](https://ai-engineering-teal-three.vercel.app/)  
+*(Grok and Supabase features work on Vercel; local Ollama-dependent features require a local setup.)*
 
 ---
 
 ## ✨ What is this repository?
 
-This is a **hands-on learning repository**, not an empty template.
+This is a **hands-on learning repository**, not an empty template. The full 8-week path has been completed and tagged.
 
 Inside you will find:
 
 - ✅ A working Nuxt chat app with Ollama + Grok
-- ✅ RAG pipeline with Supabase + embeddings
-- ✅ PDF/text document upload
+- ✅ RAG pipeline with Supabase + embeddings (PDF/text upload)
 - ✅ NestJS API for search, documents, and RAG chat
+- ✅ Tool calling and simple agents
+- ✅ Multi-agent example, IoT dashboard with i18n, auth + per-user documents
+- ✅ Observability intro (Langfuse) and Vercel deployment
 - ✅ Git tags for each major milestone
-- 🚧 Agents, IoT dashboard, auth, observability, and deploy (weeks 4–8)
 
 ---
 
@@ -71,7 +75,7 @@ pnpm start:dev
 
 🔌 API: [http://localhost:3002](http://localhost:3002)
 
-### 3️⃣ Ollama
+### 3️⃣ Ollama (for local models)
 
 ```bash
 ollama list
@@ -107,99 +111,68 @@ OLLAMA_BASE_URL=http://localhost:11434/api
 PORT=3002
 ```
 
-Later weeks may add keys for Langfuse. Keep those in `.env` as well.
+Additional keys (e.g., Langfuse) may be required for later features. Keep all secrets in `.env` only.
 
 ---
 
-## 🗺️ Weekly Roadmap
+## 🗺️ Weekly Roadmap (Completed)
 
-| Week | Topic                                                    | Depth        | Status      |
-| ---- | -------------------------------------------------------- | ------------ | ----------- |
-| 1    | Chat + Vercel AI SDK + Ollama / Grok                     | Full         | ✅ Done     |
-| 2    | UI + Pinia + history + Git                               | Full         | ✅ Done     |
-| 3    | RAG + Embedding + PDF + Nest + API switch                | Full         | ✅ Done     |
-| 4    | Tool Calling + one simple Agent                          | Full         | 🔜 Next     |
-| 5    | Very simple Multi-Agent (Researcher / Writer / Reviewer) | Light        | Later       |
-| 6    | Small IoT AI Dashboard                                   | Medium       | Later       |
-| 7    | Short Auth + conceptual Observability (Langfuse)         | Introduction | Later       |
-| 8    | Deploy + final README                                    | Full         | Last        |
+| Week | Topic                                                    | Depth        | Status  |
+| ---- | -------------------------------------------------------- | ------------ | ------- |
+| 1    | Chat + Vercel AI SDK + Ollama / Grok                     | Full         | ✅ Done |
+| 2    | UI + Pinia + history + Git                               | Full         | ✅ Done |
+| 3    | RAG + Embedding + PDF + Nest + API switch                | Full         | ✅ Done |
+| 4    | Tool Calling + one simple Agent                          | Full         | ✅ Done |
+| 5    | Simple Multi-Agent (Researcher / Writer / Reviewer)      | Light        | ✅ Done |
+| 6    | IoT AI Dashboard + i18n                                  | Medium       | ✅ Done |
+| 7    | Auth + per-user documents + Observability (Langfuse)     | Introduction | ✅ Done |
+| 8    | Deploy on Vercel + final polish                          | Full         | ✅ Done |
+
+<details>
+<summary>Week details (click to expand)</summary>
 
 ### 📅 Week 1 — Chat + Vercel AI SDK + Ollama / Grok
-
-- Set up the Nuxt project
-- Install and use Vercel AI SDK
-- Learn `streamText` and chat streaming
-- Connect local Ollama (`gemma2:2b`)
-- Optional cloud switch to Grok
-
-🎯 **Focus:** streaming chat from UI to model and back.
+- Nuxt project setup with Vercel AI SDK
+- Streaming chat with local Ollama (`gemma2:2b`) and optional Grok
+- **Focus:** streaming from UI to model and back
 
 ### 📅 Week 2 — UI + Pinia + History + Git
-
-- Professional chat UI with Nuxt UI
-- State with Pinia and VueUse
-- Persist chat history in `localStorage`
-- Clear chat and restore after refresh
-- Git workflow: commit, tag, release notes
-
-🎯 **Focus:** a production-like chat experience.
+- Professional chat UI (Nuxt UI)
+- Pinia + VueUse state and localStorage history
+- Git workflow, tags, and release notes
+- **Focus:** production-like chat experience
 
 ### 📅 Week 3 — RAG + Embedding + PDF + Nest + API Switch
-
-- Supabase + `pgvector`
-- Embeddings with `nomic-embed-text`
-- Similarity search and `/api/chat-rag`
-- Upload text and PDF, chunk, embed, store files
-- NestJS backend (`rag-api`)
-- Endpoints: `POST /documents`, `POST /search`, `POST /chat-rag`
-- Switch the frontend between Nuxt API and NestJS API
-
-🎯 **Focus:** chat with your own documents, with frontend and backend separated.
+- Supabase + pgvector, embeddings (`nomic-embed-text`)
+- Document/PDF upload, chunking, similarity search
+- NestJS backend and frontend/backend switch
+- **Focus:** chat with your own documents
 
 ### 📅 Week 4 — Tool Calling + Simple Agent
-
-- Learn **Tool Calling**: the model does not only write text; it can request a tool, get the result, then answer
-- Add a `calculator` tool for math
-- Add a `searchDocuments` tool for RAG / your own documents
-- Build one simple Agent that can choose and use both tools
-- New API: `POST /api/chat-agent`
-
-🎯 **Focus:** Understand Tool Calling, then wrap it in one simple Agent. The model should call tools when needed, then answer.
+- Tool calling (calculator + searchDocuments)
+- Simple agent that chooses and uses tools
+- **Focus:** model requests tools, receives results, then answers
 
 ### 📅 Week 5 — Simple Multi-Agent
+- Researcher / Writer / Reviewer roles in sequence
+- **Focus:** split work across simple roles
 
-- Learn **Multi-Agent**: instead of one model doing everything, a few small roles work in sequence
-- Researcher: finds facts from documents or tools
-- Writer: turns those facts into a clear answer
-- Reviewer: checks the answer and fixes mistakes
-- Keep it small: one learning example, not a large production system
+### 📅 Week 6 — IoT AI Dashboard + i18n
+- Sensor dashboard with AI analysis
+- Locale-aware UI and model responses (fa/en)
+- **Focus:** show data and let AI explain it
 
-🎯 **Focus:** split work across simple roles, not a large system.
+### 📅 Week 7 — Auth + per-user documents + Observability
+- Supabase Auth, user-owned documents and filtered RAG
+- Intro to Langfuse tracing
+- **Focus:** ownership and basic traces
 
-### 📅 Week 6 — IoT AI Dashboard
+### 📅 Week 8 — Deploy + Final Polish
+- Public deployment on Vercel
+- Final optimizations and documentation
+- **Focus:** a project you can show
 
-- Show sensor data on a dashboard
-- Smart analysis of sensor data
-- Professional UI with Pinia / VueUse / Nuxt
-- Connect the dashboard to the NestJS backend
-
-🎯 **Focus:** show data and let AI explain it.
-
-### 📅 Week 7 — Short Auth + Conceptual Observability
-
-- Short authentication and basic security
-- Introduction to per-user documents
-- Conceptual Langfuse / logging
-
-🎯 **Focus:** understand auth and traces, not a full production platform.
-
-### 📅 Week 8 — Deploy + Final README
-
-- Final optimizations and tests
-- Deploy on Vercel
-- Final README, tags, resume and portfolio notes
-
-🎯 **Focus:** a project you can show.
+</details>
 
 ---
 
@@ -212,6 +185,7 @@ Later weeks may add keys for Langfuse. Keep those in `.env` as well.
 | POST   | `/api/chat`      | Local Ollama chat |
 | POST   | `/api/chat-grok` | Grok cloud chat   |
 | POST   | `/api/chat-rag`  | RAG chat (Nuxt)   |
+| POST   | `/api/chat-agent`| Agent chat        |
 | POST   | `/api/search`    | Similarity search |
 | POST   | `/api/documents` | Upload text       |
 | POST   | `/api/pdf`       | Upload PDF        |
@@ -230,14 +204,15 @@ Later weeks may add keys for Langfuse. Keep those in `.env` as well.
 
 - `v0.1.0-week1`
 - `v0.2.0-week2`
-- `v0.5.0-rag`
-- `v0.5.0-before-monorepo`
-- `v0.6.0-monorepo`
+- `v0.5.0-rag` / `v0.5.0-week5`
+- `v0.6.0-week6`
+- `v0.7.0-week7`
+- `v0.8.0-week8` (latest)
 
 Check a specific stage:
 
 ```bash
-git checkout v0.5.0-rag
+git checkout v0.8.0-week8
 ```
 
 Return to latest:
@@ -269,7 +244,7 @@ Move from Full Stack skills (Nuxt / TypeScript) toward AI Engineering by buildin
 - Local models are intentionally small for speed and lower hardware needs
 - Cloud models (like Grok) are optional for comparison
 - Service role keys must stay only on the server
-- Week 7 is an introduction, not a full production auth/observability stack
+- Week 7 provides an introduction, not a full production auth/observability stack
 
 ---
 
